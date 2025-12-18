@@ -1,0 +1,496 @@
+/*
+Theme Name: Astra child
+Theme URI: 
+Description: Astra Child Theme
+Author: 
+Author URL: 
+Template: astra
+Version: 1.0.0
+*/
+
+/*GENERAL*/
+:root {
+	--title-color: rgb(176,64,64);
+	--btn-color: rgb(36,40,78);
+	--btn-color-hover: rgb(64,208,225);
+	--bg-section: rgb(240, 242, 244);
+	--header-height: 100px; /*pour gérer les liens d'ancrage avec le sticky menu*/
+  }
+
+/*  Chargement des polices Google */
+@font-face {
+	font-family: 'Mali Medium';
+	src: url('../fonts/MaliMedium/Mali-Medium.woff2');
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+	font-family: "Mali Medium" !important;
+	font-size: 18px;
+	margin:0;
+	padding:0;
+	height: 100% !important;
+}
+
+p {
+  margin-bottom: 0 !important;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #b04040;
+  color: #ffffff;
+  padding: 10px 18px;
+  border: 1px solid #e36;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .5s ease;
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: #2c3e50;
+  color: #ffffff;
+}
+
+.cocci-bullet {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.cocci-bullet::before {
+  content: "";
+  float: left;
+  width: 25px;
+  height: 25px;
+  margin-right: 10px;
+  background-image: url("../images/coccinelle.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+
+/* HEADER */
+
+/* Corrige l’élément HTML du header Astra */
+.ast-header-html {
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+}
+
+.ast-site-identity {
+  padding: 0 !important;
+}
+
+.ast-container, .ast-container-fluid {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+/* Logo wrapper */
+.logo-wrapper {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* L’image */
+.feuille-slogan {
+  display: inline-block !important;
+  height: 70px !important;
+  width: auto !important;
+  max-height: none !important;
+  margin-left: 10px;
+}
+
+/* 1. Forcer la ligne "above header" en colonne */
+.ast-builder-grid-row.ast-builder-grid-row-has-sides {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* 2. Les sections prennent toute la largeur */
+.site-header-above-section-left,
+.site-header-above-section-right {
+  width: 100%;
+}
+
+/* 3. Menu aligné à gauche sous le logo */
+.site-header-above-section-right {
+  justify-content: flex-start;
+  margin-top: 20px; /* espace entre slogan et menu */
+}
+
+/* Menu */
+.ast-builder-menu-1 .menu-item > .menu-link {
+  text-align: center;
+}
+
+/* Sous-menu */
+.main-header-menu ul.sub-menu {
+    width: 135px !important;
+    min-width: 135px !important;
+    text-align: center;
+}
+
+.main-header-menu ul.sub-menu .menu-link {
+    padding: 12px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* RESPONSIVE DESIGN */
+
+/* HEADER - Responsive */
+
+@media screen and (max-width: 768px) {
+	.ast-header-break-point #masthead .ast-mobile-header-wrap .ast-primary-header-bar {
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+	}
+	header .custom-logo-link img {
+		width: 100px;
+	}
+	.logo-text {
+		font-size: 14px;
+	}
+	.ast-builder-grid-row {
+		gap: 0;
+	}
+
+  /* ===== MENU MOBILE ASTRA : animation slide + opacity ===== */
+  .ast-header-break-point .ast-mobile-header-content {
+      opacity: 0;
+      transform: translateY(-30px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+  }
+
+  /* Menu ouvert */
+  .ast-header-break-point 
+  .ast-mobile-header-wrap 
+  .ast-mobile-header-content {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+  }
+
+	.ast-header-break-point 
+	.main-header-bar-navigation {
+		animation: menuFadeSlide 0.4s ease forwards;
+	}
+
+	@keyframes menuFadeSlide {
+		from {
+			opacity: 0;
+			transform: translateY(-30px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	/* centrage du menu */
+  .ast-header-break-point .main-header-bar-navigation {
+    width: 100%;
+    padding-top: 0px;
+  }
+
+  .ast-header-break-point #ast-hf-mobile-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .ast-header-break-point #ast-hf-mobile-menu > li > a {
+    font-size: 28px;
+    font-weight: 500;
+    color: #b04040;
+    text-align: center;
+	  line-height: 50px;
+  }
+
+  .ast-header-break-point .sub-menu a {
+    font-size: 22px;
+  }
+}
+
+
+/* FOOTER */
+
+.footer-wave {
+  display: block;
+  width: 100%;
+  position: relative;
+  margin-bottom: -80px; /* la vague mange le footer */
+  z-index: 2;
+  height: 180px;
+  margin-bottom: -180px;
+}
+
+.site-footer {
+  background: url("../images/footer-bg.jpg") top / cover no-repeat;
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+  color: #fff;
+}
+
+.footer-overlay {
+  background: rgba(255, 255, 255, 0.05); /* voile clair */
+  padding-top: 200px; /* espace visuel après la vague */
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 220px;
+  margin-bottom: 30px;
+  font-size: 25px;
+}
+
+.footer-col h4 {
+  font-size: 25px !important;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.footer-col a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  text-decoration: underline;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.icon {
+  width: 60px;
+  height: 60px;
+  fill: currentColor;
+}
+
+.support-btn {
+  display: inline-block;
+  border: 1px solid #fff;
+  padding: 8px 14px;
+  border-radius: 20px;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,0.4);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 14px;
+}
+
+.legal {
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: #fff;
+}
+
+.footer-logo {
+  padding-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.footer-logo img {
+  max-width: 250px;
+  width: 100%;
+  height: auto;
+}
+
+
+/* ACCUEIL */
+
+/* Texte plus grand */
+.highlight {
+  font-size: 1.35em;
+  font-weight: 600;
+}
+
+
+/* Transforme au survol une image en texte */
+.elementor-element-c1ba7c5, .elementor-element-cbf802b, .elementor-element-470b5c2, .elementor-element-b3920aa, .elementor-element-c0691c1, .elementor-element-0b38a62, .elementor-element-e78862b, .elementor-element-8a95114 {
+  padding: 0 !important;
+}
+
+.sortir-hover-image-text, .equiper-hover-image-text, .deplacer-hover-image-text, .explorer-hover-image-text{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 100%;   
+}
+
+.sortir-hover-image-text img, .equiper-hover-image-text img, .deplacer-hover-image-text img, .explorer-hover-image-text img {
+  display: block;
+  width: 70%;
+  transition: opacity 0.5s ease;
+}
+
+.sortir-hover-image-text .text-overlay, .equiper-hover-image-text .text-overlay, .deplacer-hover-image-text .text-overlay, .explorer-hover-image-text .text-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: #000; /* couleur du texte */
+  background-color: rgba(255,255,255,0.8); /* voile blanc */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* IMPORTANT : ne PAS toucher à la largeur des slides */
+.elementor-image-carousel .swiper-slide {
+  height: 400px !important; /* hauteur identique */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Image en cover */
+.elementor-image-carousel .swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* MES SERVICES */
+
+/* Texte au survol des images */
+.clubnature-image-hover-text, .quatresaisons-image-hover-text, .animation-image-hover-text, .accompagnement-image-hover-text {
+    position: relative;
+    width: 100%;
+    height: 550px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.clubnature-image-hover-text .hover-text, .quatresaisons-image-hover-text .hover-text, .animation-image-hover-text .hover-text, .accompagnement-image-hover-text .hover-text {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(176, 64, 64, 0.5);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.5s ease !important;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.clubnature-image-hover-text:hover .hover-text, .quatresaisons-image-hover-text:hover .hover-text, .animation-image-hover-text:hover .hover-text, .accompagnement-image-hover-text:hover .hover-text {
+    opacity: 1;
+}
+
+.clubnature-image-hover-text .hover-text::after, .quatresaisons-image-hover-text .hover-text::after, .animation-image-hover-text .hover-text::after, .accompagnement-image-hover-text .hover-text::after {
+    content: "→"; /* flèche Unicode */
+    margin-top: -7px;
+    margin-left: -20px; /* espace entre texte et flèche */
+    font-size: 2em; /* taille de la flèche */
+    display: inline-block;
+    transition: transform 0.5s ease; /* si tu veux animation */
+}
+
+/* Option : faire bouger la flèche au hover */
+.clubnature-image-hover-text:hover .hover-text::after, .quatresaisons-image-hover-text:hover .hover-text::after, .animation-image-hover-text:hover .hover-text::after, .accompagnement-image-hover-text:hover .hover-text::after {
+    transform: translateX(15px); /* léger décalage vers la droite */
+}
+
+/* Description au clic */
+.clubnature-image-hover-text .text-overlay, .quatresaisons-image-hover-text .text-overlay, .animation-image-hover-text .text-overlay, .accompagnement-image-hover-text .text-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: white;
+  background-color: rgba(176, 64, 64); /* voile plus opaque si besoin */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  z-index: 9999; /* supérieur à tous les autres widgets */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Position des petites illustrations */
+.compoencadre, .equipement, .lieuanim, .deplacement {
+  position: relative;
+}
+
+@media screen and (max-width: 768px) {
+	.deco-gland {
+		top: -5% !important;
+    left: 42% !important;
+	}
+  .deco-main {
+		top: 55% !important;
+    left: 5% !important;
+	}
+  .deco-feuilleverte {
+		top: 90% !important;
+    left: 40% !important;
+	}
+}
+
+
+
